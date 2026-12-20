@@ -115,13 +115,13 @@ Instant risograph print aesthetic built on Kubelka-Munk color theory — real in
 ## Tool Catalog
 
 ### Simulation & Growth
-Growth Propagation · Reactiondiffusion Presets · Copernicus Solver *(SOP)*
+Growth Propagation · Reactiondiffusion Presets · mc CA Pattern · Copernicus Solver *(SOP)*
 
 ### Dithering & Stylization
 Risograph · Halftone Dither · Ordered Dither · Noise Dither · Dither Mono · Pixel Sorting
 
 ### Analysis & SDF
-Gaussian Slope · Slope Visualize · Angle Quantize · Directional Occlusion · mc SDF Smooth Union
+Gaussian Slope · Slope Visualize · Angle Quantize · Directional Occlusion · mc SDF Smooth Union · mc VDB Analysis
 
 ### Image Distortion & FX
 mc Blackhole Distort · mc Ripple · mc Ripple Solver · mc Velocity Anti-Grid
@@ -129,11 +129,14 @@ mc Blackhole Distort · mc Ripple · mc Ripple Solver · mc Velocity Anti-Grid
 ### Point ↔ Layer Bridge
 mc Mono to Points · mc Point to Density · mc Point to Shape · mc Point Velocity to Layer · mc Point Advect by Layer
 
+### Curves & Volumes
+mc Rasterize Curves · mc Rasterize Curve Attributes · mc Texture to Volume · mc Texture to Volume CPU *(SOP, sparse VDB)*
+
 ### Time & Caching
 Time Shift · Frame Blend · Cache · mc TOP Image Cache
 
-### Utility
-mc UV Adjust · mc Range Visualize · mc Flow Block Begin / End
+### Color & Utility
+mc LUT Apply · mc UV Adjust · mc Range Visualize · mc Flow Block Begin / End
 
 ### Kubelka-Munk Color Science
 RGB to KM · KM to RGB · KM Converter · KM Blend
@@ -142,7 +145,7 @@ RGB to KM · KM to RGB · KM Converter · KM Blend
 
 ## Installation
 
-1. Download and extract the repository to any location
+1. Download the latest `MotionCOPs-vX.Y.zip` from [Releases](https://github.com/Boning1011/motion-cops/releases/latest) and extract it to any location
 2. In your Houdini home directory (e.g. `C:/Users/MY_USER/Documents/houdini22.0`), create a `packages` folder if it doesn't exist
 3. Copy `MotionCOPs.json` into `packages/`
 4. Edit the JSON file — set the path to your MotionCOPs directory

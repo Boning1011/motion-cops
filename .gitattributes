@@ -1,0 +1,6 @@
+# Keep source-code downloads small: showcase media and HDA backups
+# stay on GitHub but are left out of release / "Download ZIP" archives.
+demo/ export-ignore
+otls/backup/ export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
