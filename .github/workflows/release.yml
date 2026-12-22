@@ -1,0 +1,55 @@
+# Publishes a GitHub Release with a slim download zip.
+# Trigger: push a tag like v1.6, or run it from the Actions tab with a tag name.
+# Notes come from .github/release-notes/<tag>.md if present, else auto-generated.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (created on main if it doesn't exist), e.g. v1.6"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve tag
+        id: tag
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "ref=$TAG" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=origin/main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build zip (honours .gitattributes export-ignore)
+        run: |
+          git archive --format=zip --prefix=MotionCOPs/ \
+            -o "MotionCOPs-${{ steps.tag.outputs.tag }}.zip" "${{ steps.tag.outputs.ref }}"
+          ls -lh MotionCOPs-*.zip
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          NOTES=".github/release-notes/$TAG.md"
+          if [ -f "$NOTES" ]; then NOTE_ARGS=(--notes-file "$NOTES"); else NOTE_ARGS=(--generate-notes); fi
+          ZIP="MotionCOPs-$TAG.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" --title "MotionCOPs $TAG" --target main "${NOTE_ARGS[@]}"
+          fi
