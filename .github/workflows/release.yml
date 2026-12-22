@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to release (created on main if it doesn't exist), e.g. v1.6"
+        description: "Version to release, e.g. v1.6 (a missing v is added; tag is created on main)"
         required: true
 
 permissions:
@@ -27,6 +27,8 @@ jobs:
         id: tag
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          TAG="$(echo "$TAG" | tr -d '[:space:]')"
+          case "$TAG" in v*) ;; *) TAG="v$TAG" ;; esac   # "1.6" -> "v1.6"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
             echo "ref=$TAG" >> "$GITHUB_OUTPUT"
